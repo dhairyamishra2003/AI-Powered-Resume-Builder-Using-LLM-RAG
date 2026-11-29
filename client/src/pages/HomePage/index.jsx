@@ -233,7 +233,7 @@ function HomePage() {
           </div>
           <div className="form-group">
             <span className="label-text">Template</span>
-            <div className="home-create-template-grid">
+            <div className="home-template-grid">
               {TEMPLATES.map((template) => (
                 <TemplateCard
                   key={template.id}
