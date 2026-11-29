@@ -240,7 +240,8 @@ function HomePage() {
                   template={template}
                   isActive={newTemplate === template.id}
                   onSelect={() => setNewTemplate(template.id)}
-                  density="compact"
+                  density="gallery"
+                  useHomePreviewLayout
                 />
               ))}
             </div>
