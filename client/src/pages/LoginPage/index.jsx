@@ -14,6 +14,7 @@ function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const emailLoginInFlight = useRef(false);
   const googleLoginInFlight = useRef(false);
   const { login, setIsAuthenticating } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -21,6 +22,9 @@ function LoginPage() {
   // ── Email / Password login ────────────────────────────────────────────────
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (emailLoginInFlight.current || isLoading) return;
+
+    emailLoginInFlight.current = true;
     setIsLoading(true);
     try {
       const result = isRegister
@@ -35,6 +39,7 @@ function LoginPage() {
       toast.error(error.response?.data?.message || error.message || 'Authentication failed');
     } finally {
       setIsLoading(false);
+      emailLoginInFlight.current = false;
     }
   };
 

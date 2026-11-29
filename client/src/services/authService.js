@@ -5,18 +5,20 @@
 
 import API from './api.js';
 
+const AUTH_REQUEST_TIMEOUT_MS = 15_000;
+
 const register = async (name, email, password) => {
-  const response = await API.post('/auth/register', { name, email, password });
+  const response = await API.post('/auth/register', { name, email, password }, { timeoutMs: AUTH_REQUEST_TIMEOUT_MS });
   return response.data;
 };
 
 const emailLogin = async (email, password) => {
-  const response = await API.post('/auth/login', { email, password });
+  const response = await API.post('/auth/login', { email, password }, { timeoutMs: AUTH_REQUEST_TIMEOUT_MS });
   return response.data;
 };
 
 const googleLogin = async (credential) => {
-  const response = await API.post('/auth/google', { credential });
+  const response = await API.post('/auth/google', { credential }, { timeoutMs: AUTH_REQUEST_TIMEOUT_MS });
   return response.data;
 };
 

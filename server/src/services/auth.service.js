@@ -59,9 +59,15 @@ export const emailLogin = async (rawEmail, password) => {
     throw error;
   }
 
-  user.lastLogin = new Date();
-  await user.save();
   const token = generateToken(user);
+
+  // `lastLogin` is audit metadata, not an authentication prerequisite. Do not
+  // make a successful sign-in wait for an additional database round trip.
+  // The update uses the already-established Mongoose pool and any failure is
+  // deliberately isolated from the authenticated response.
+  void User.updateOne({ _id: user._id }, { $set: { lastLogin: new Date() } })
+    .exec()
+    .catch((error) => console.warn('[Auth] Unable to update lastLogin:', error.message));
 
   return {
     token,
