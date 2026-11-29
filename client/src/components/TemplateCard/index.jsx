@@ -221,7 +221,12 @@ function TemplateCard({ template, isActive, onSelect, density = 'gallery', useHo
                 sections={sampleData}
                 colors={template.colors}
                 isPreview={true}
-                isGalleryPreview={useHomePreviewLayout && (key === 'modern-professional' || key === 'minimal-ats')}
+                isGalleryPreview={useHomePreviewLayout && (
+                  key === 'modern-professional'
+                  || key === 'minimal-ats'
+                  || key === 'software-engineer'
+                  || key === 'aiml-engineer'
+                )}
               />
             </div>
             <div className="template-card__overlay">

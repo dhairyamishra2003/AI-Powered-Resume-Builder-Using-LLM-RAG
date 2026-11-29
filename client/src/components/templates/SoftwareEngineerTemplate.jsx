@@ -29,7 +29,7 @@ import { normalizeResumeSections } from './utils/normalizeResumeSections.js';
 import { withPlaceholder } from './utils/placeholderData.js';
 import styles from './SoftwareEngineerTemplate.module.css';
 
-function SoftwareEngineerTemplate({ sections, colors, isPreview = false }) {
+function SoftwareEngineerTemplate({ sections, colors, isPreview = false, isGalleryPreview = false }) {
   const normalizedSections = normalizeResumeSections(sections || {});
   const personalInfo = withPlaceholder('personalInfo', normalizedSections.personalInfo, normalizedSections, isPreview);
   const summary = withPlaceholder('summary', normalizedSections.summary, normalizedSections, isPreview);
@@ -451,6 +451,7 @@ function SoftwareEngineerTemplate({ sections, colors, isPreview = false }) {
       mainPadding="10px 22px"
       page2Padding="16px 22px"
       blockGap={6}
+      forceTwoPages={!isGalleryPreview}
     />
   );
 }

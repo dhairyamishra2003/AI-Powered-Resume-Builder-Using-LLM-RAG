@@ -32,6 +32,7 @@ function AimlEngineerTemplate({
   sections,
   colors,
   isPreview = false,
+  isGalleryPreview = false,
 }) {
   const normalizedSections = normalizeResumeSections(sections || {});
 
@@ -554,6 +555,7 @@ function AimlEngineerTemplate({
       mainPadding="10px 22px"
       page2Padding="16px 22px"
       blockGap={6}
+      forceTwoPages={!isGalleryPreview}
     />
   );
 }
