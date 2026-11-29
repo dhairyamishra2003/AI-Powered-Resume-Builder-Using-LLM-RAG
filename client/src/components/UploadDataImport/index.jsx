@@ -3,8 +3,8 @@ import { useContext, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { HiCheck, HiDocumentArrowUp, HiOutlineArrowPath } from 'react-icons/hi2';
 import { ResumeContext } from '../../context/ResumeContext.jsx';
-import { normalizeResumeSections } from '../templates/utils/normalizeResumeSections.js';
 import { importResumeData } from '../../services/resumeService.js';
+import { getImportedSections, mergeImportedSections } from './mergeImportedSections.js';
 
 const STEPS = [
   'Uploading document',
@@ -55,7 +55,7 @@ function UploadDataImport() {
 
       setActiveStep(3);
 
-      const newSections = imported?.sections || imported || {};
+      const newSections = getImportedSections(imported);
 
       const summaryParts = [];
       if (newSections.personalInfo?.fullName) summaryParts.push(newSections.personalInfo.fullName);
@@ -69,15 +69,7 @@ function UploadDataImport() {
       setResume((current) => ({
         ...current,
         targetRole: newSections.personalInfo?.targetRole || current.targetRole,
-        sections: {
-          ...current.sections,
-          ...newSections,
-          personalInfo: {
-            ...(current.sections?.personalInfo || {}),
-            ...(newSections.personalInfo || {}),
-          },
-          skills: (newSections.skills && Object.values(newSections.skills).some(v => Array.isArray(v) ? v.length > 0 : Boolean(v))) ? newSections.skills : (current.sections?.skills || {}),
-        },
+        sections: mergeImportedSections(current.sections, newSections),
       }));
       setHasChanges(true);
       setActiveSection('personalInfo');
