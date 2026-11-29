@@ -14,6 +14,7 @@ import {
 import { normalizeResumeSections } from './utils/normalizeResumeSections.js';
 import { withPlaceholder } from './utils/placeholderData.js';
 import { getTemplateTypography } from '../../config/resumeTypography.js';
+import { getMinimalAtsDisplayCertifications } from './utils/minimalAtsCertifications.js';
 import styles from './MinimalAtsTemplate.module.css';
 
 function MinimalAtsTemplate({
@@ -46,7 +47,7 @@ function MinimalAtsTemplate({
   const validExperience     = (experience    || []).filter((e) => e && (e.role   || e.company));
   const validProjects       = (projects      || []).filter((p) => p && (p.name   || p.description));
   const validEducation      = (education     || []).filter((e) => e && (e.degree || e.institution));
-  const validCertifications = (certifications|| []).filter((c) => c && c.name);
+  const validCertifications = getMinimalAtsDisplayCertifications(certifications);
   const validPublications   = (publications  || []).filter((pub) => pub && (pub.title || pub.publisher));
 
   const sectionStyle = {
