@@ -177,7 +177,16 @@ const templateComponents = {
   'creative-clean': CreativeCleanTemplate,
 };
 
-function TemplateCard({ template, isActive, onSelect, density = 'gallery', useHomePreviewLayout = false }) {
+const HOME_PREVIEW_TEMPLATE_IDS = ['modern-professional', 'minimal-ats', 'software-engineer', 'aiml-engineer'];
+
+function TemplateCard({
+  template,
+  isActive,
+  onSelect,
+  density = 'gallery',
+  useHomePreviewLayout = false,
+  homePreviewTemplateIds = HOME_PREVIEW_TEMPLATE_IDS,
+}) {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(0.42);
 
@@ -221,12 +230,7 @@ function TemplateCard({ template, isActive, onSelect, density = 'gallery', useHo
                 sections={sampleData}
                 colors={template.colors}
                 isPreview={true}
-                isGalleryPreview={useHomePreviewLayout && (
-                  key === 'modern-professional'
-                  || key === 'minimal-ats'
-                  || key === 'software-engineer'
-                  || key === 'aiml-engineer'
-                )}
+                isGalleryPreview={useHomePreviewLayout && homePreviewTemplateIds.includes(key)}
               />
             </div>
             <div className="template-card__overlay">

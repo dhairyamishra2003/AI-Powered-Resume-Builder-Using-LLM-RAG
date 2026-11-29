@@ -28,6 +28,8 @@ function TemplateSelector() {
             template={template}
             isActive={activeTemplateId === template.id}
             onSelect={() => updateTemplate(template.id)}
+            useHomePreviewLayout
+            homePreviewTemplateIds={['software-engineer', 'aiml-engineer']}
           />
         ))}
       </div>
