@@ -228,8 +228,8 @@ export const TEMPLATE_TYPOGRAPHY_BASES = {
     contact: 9.5,
     summary: 14.8,
     technicalSkills: 12,
-    softSkills: 11.5,
-    certification: 7,
+    softSkills: 15.5,
+    certification: 9,
     language: 15.5,
   },
 
