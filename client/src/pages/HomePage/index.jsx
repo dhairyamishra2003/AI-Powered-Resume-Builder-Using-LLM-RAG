@@ -164,6 +164,7 @@ function HomePage() {
                 setShowCreate(true);
               }}
               density="gallery"
+              useHomePreviewLayout
             />
           ))}
         </div>

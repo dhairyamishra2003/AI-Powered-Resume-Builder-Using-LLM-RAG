@@ -26,7 +26,7 @@ import { normalizeResumeSections } from './utils/normalizeResumeSections.js';
 import { withPlaceholder } from './utils/placeholderData.js';
 import styles from './ModernProfessionalTemplate.module.css';
 
-function ModernProfessionalTemplate({ sections, colors, isPreview = false }) {
+function ModernProfessionalTemplate({ sections, colors, isPreview = false, isGalleryPreview = false }) {
   const normalizedSections = normalizeResumeSections(sections || {});
   const personalInfo = withPlaceholder('personalInfo', normalizedSections.personalInfo, normalizedSections, isPreview);
   const summary = withPlaceholder('summary', normalizedSections.summary, normalizedSections, isPreview);
@@ -607,6 +607,7 @@ function ModernProfessionalTemplate({ sections, colors, isPreview = false }) {
       page2Padding="16px 22px"
       twoColumnGap={10}
       blockGap={8}
+      forceTwoPages={!isGalleryPreview}
       // Keep the same two-column grid on continuation pages. Moving a long
       // skills sidebar into the full-width main flow made page two look like a
       // different template and displaced the remaining sections.

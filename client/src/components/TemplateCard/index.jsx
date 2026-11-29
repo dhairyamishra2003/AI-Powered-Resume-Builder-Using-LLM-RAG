@@ -177,7 +177,7 @@ const templateComponents = {
   'creative-clean': CreativeCleanTemplate,
 };
 
-function TemplateCard({ template, isActive, onSelect, density = 'gallery' }) {
+function TemplateCard({ template, isActive, onSelect, density = 'gallery', useHomePreviewLayout = false }) {
   const containerRef = useRef(null);
   const [scale, setScale] = useState(0.42);
 
@@ -217,7 +217,12 @@ function TemplateCard({ template, isActive, onSelect, density = 'gallery' }) {
         <div className="template-card__preview-frame" ref={containerRef}>
           <div className="template-card__preview-stage" style={{ width: 794 * scale, height: 1123 * scale }}>
             <div className={`template-card__page ${isActive ? 'template-card__page--selected' : ''}`} style={{ transform: `scale(${scale})` }}>
-              <TemplateComponent sections={sampleData} colors={template.colors} isPreview={true} />
+              <TemplateComponent
+                sections={sampleData}
+                colors={template.colors}
+                isPreview={true}
+                isGalleryPreview={useHomePreviewLayout && (key === 'modern-professional' || key === 'minimal-ats')}
+              />
             </div>
             <div className="template-card__overlay">
               <span><HiEye /> Preview</span>

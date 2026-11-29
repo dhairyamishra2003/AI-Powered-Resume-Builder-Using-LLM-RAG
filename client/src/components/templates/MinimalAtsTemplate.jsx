@@ -20,6 +20,7 @@ function MinimalAtsTemplate({
   sections,
   colors,
   isPreview = false,
+  isGalleryPreview = false,
 }) {
   const normalizedSections = normalizeResumeSections(sections || {});
 
@@ -443,6 +444,7 @@ function MinimalAtsTemplate({
       mainPadding="14px 26px"
       page2Padding="16px 26px"
       blockGap={8}
+      forceTwoPages={!isGalleryPreview}
     />
   );
 }
