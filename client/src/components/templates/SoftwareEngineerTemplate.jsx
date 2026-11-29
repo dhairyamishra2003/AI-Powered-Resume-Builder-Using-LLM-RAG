@@ -257,7 +257,7 @@ function SoftwareEngineerTemplate({ sections, colors, isPreview = false, isGalle
         id: `project-${idx}`,
         type: 'projects',
         ...(idx === 0 ? { forcePage: 1 } : {}),
-        ...(idx === 1 ? { pageBreakBefore: true } : {}),
+        ...(idx === 1 && !isGalleryPreview ? { pageBreakBefore: true } : {}),
         render: ({ isFirstOfThisSectionOnPage, sectionStartedOnPrevPage }) => (
           <div>
             {(idx === 0 || isFirstOfThisSectionOnPage) && (
